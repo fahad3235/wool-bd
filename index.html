@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wool BD — পশম</title>
+<meta name="description" content="Offline bilingual EN/Bangla guide to sheep wool in Bangladesh: native types, Garole fleece, fleece planner, micron grader, shearing log and quiz.">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header>
+  <h1 id="title">Wool BD <span>পশম</span></h1>
+  <p id="tagline"></p>
+  <button id="langToggle" type="button">বাংলা</button>
+</header>
+<nav id="tabs" role="tablist"></nav>
+<main>
+  <section id="panel-guide" class="panel"><div id="facts" class="grid"></div></section>
+  <section id="panel-types" class="panel" hidden>
+    <div class="controls">
+      <input id="typeSearch" type="search" autocomplete="off">
+      <select id="typeKind">
+        <option value="all">All</option><option value="native">Native</option>
+        <option value="cross">Cross</option><option value="not">Not BD wool</option>
+      </select>
+    </div>
+    <div id="types" class="grid"></div>
+    <p id="typesEmpty" class="empty" hidden></p>
+  </section>
+  <section id="panel-planner" class="panel" hidden>
+    <form id="planForm" class="form">
+      <label><span data-i18n="flock"></span><input id="flock" type="number" min="1" max="10000000" step="1" value="100" required></label>
+      <label><span data-i18n="yieldLevel"></span><select id="yieldLevel"></select></label>
+      <label><span data-i18n="cleanYield"></span><input id="cleanYield" type="number" min="10" max="95" step="1" value="60" required></label>
+      <label><span data-i18n="shearDate"></span><input id="shearDate" type="date"></label>
+      <button type="submit" data-i18n="calculate"></button>
+    </form>
+    <div id="planOut" class="result" aria-live="polite"></div>
+  </section>
+  <section id="panel-grader" class="panel" hidden>
+    <form id="gradeForm" class="form">
+      <label><span data-i18n="micron"></span><input id="micron" type="number" min="1" max="200" step="0.01" value="60" required></label>
+      <button type="submit" data-i18n="grade"></button>
+    </form>
+    <div id="gradeOut" class="result" aria-live="polite"></div>
+  </section>
+  <section id="panel-log" class="panel" hidden>
+    <form id="logForm" class="form">
+      <label><span data-i18n="date"></span><input id="logDate" type="date" required></label>
+      <label><span data-i18n="sheepShorn"></span><input id="logSheep" type="number" min="1" max="100000" step="1" required></label>
+      <label><span data-i18n="greasyKg"></span><input id="logKg" type="number" min="0.01" max="100000" step="0.01" required></label>
+      <label><span data-i18n="note"></span><input id="logNote" type="text" maxlength="200"></label>
+      <button type="submit" data-i18n="add"></button>
+    </form>
+    <p id="logMsg" class="msg" aria-live="polite"></p>
+    <div id="logList"></div>
+    <div class="controls">
+      <button id="exportBtn" type="button" data-i18n="export"></button>
+      <label class="fileBtn"><span data-i18n="import"></span><input id="importFile" type="file" accept="application/json" hidden></label>
+      <button id="eraseBtn" type="button" data-i18n="erase"></button>
+    </div>
+  </section>
+  <section id="panel-quiz" class="panel" hidden>
+    <div id="quizBox"></div>
+    <p id="quizBest" class="msg"></p>
+  </section>
+</main>
+<footer id="footer"></footer>
+<script src="js/core.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
